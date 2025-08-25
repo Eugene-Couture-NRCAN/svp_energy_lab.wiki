@@ -1,5 +1,5 @@
 * [[Concepts overview|Home]]
-	* [[Currently Supported Equipment|Equipment]]
+	* [[Currently supported Equipment]]
 * Development
 	* [[Writing Scripts]]
 	* [[Writing Abstraction Layers]]
@@ -8,7 +8,7 @@
 		* [[DC Simulators]]
 		* [[Distributed Energy Resources (DER)]]
 		* [[IEEE1547 compliant communication protocol for DER]]
-		* [[Hardware-in-the-loop]]
+		* [[Hardware-In-the-Loop]]
 		* [[Genset]]
 		* [[Grid simulator]]
 		* [[Load simulator]]
