@@ -29,16 +29,17 @@ grid.voltage(voltage=240.)
 
 The **abstration layer** (`gridsim.py`) includes the following method placeholder: 
 ```python
-def voltage_max(self, voltage=None):
-	"""
-	Set the value for max voltage if provided. If none provided, obtains
-	the value for max voltage.
-	"""
-	if voltage is not None:
-		pass
-	else:
-		voltage = (0.0, 0.0, 0.0)
-	return voltage
+ def voltage(self, voltage=None):
+        """
+        Set the value for voltage 1, 2, 3 if provided. If none provided, obtains
+        the value for voltage. Voltage is a tuple containing a voltage value for
+        each phase.
+        """
+        if voltage is not None:
+            pass
+        else:
+            voltage = (0.0, 0.0, 0.0)
+        return voltage
 ```
 And the Ametek grid simulator **driver** (`gridsim_ametek.py`) includes the code to actually communicate with the lab equipment--in this case using SCPI (IEEE 488.2) commands. 
 ```python
@@ -68,6 +69,7 @@ The abstraction layers include:
 * `das.py` - Data Acquisition System
 * `dcsim.py` - DC Simulator
 * `der.py` - Distributed Energy Resource (DER) 
+* `der1547.py` - Distributed Energy Resource (DER) with IEEE1547 communication protocoles
 * `hil.py` - Hardware-in-the-loop
 * `genset.py` - Engine-Generator (genset)
 * `gridsim.py` - Grid (AC) simulator
@@ -79,11 +81,9 @@ The abstraction layers include:
 
 These include logical placeholder methods that will need to be replicated in each of the device drivers, or the drivers will inherit the method with a "pass" that will take no operation. 
 
-Critically, all drivers under an abstraction layer must be labeled in accorance with the abstraction layer, e.g., "der_*.py", "gridsim_*.py", or "pvsim_*.py".  This allows the scanning function that is in the abstraction lay to find each of the drivers so these can be presented as options in the drop-down menu. 
-
 ### Device Drivers
 
-Device drivers must be named in accordance with the abstraction layer, e.g., "der_*.py", "gridsim_*.py", or "pvsim_*.py". In many cases, the full logic of the driver is created at this level; however, in other situations, there will be a lower layer Python file that will include the control logic to the device.  There are generally named "device_*.py", e.g., `device_<equipment>.py`.  Originally, these files included the low-level communications instructions and could be run independent of the SVP architecture. However, that's often no longer the case because debug statements like `self.ts.log_debug('something')` often appear in these files.  
+Critically, all drivers under an abstraction layer must be labeled in accorance with the abstraction layer, e.g., "der_*.py", "gridsim_*.py", or "pvsim_*.py".  This allows the scanning function that is in the abstraction layer to find each of the drivers so these can be presented as options in the drop-down menu. In many cases, the full logic of the driver is created at this level; however, in other situations, there will be a lower layer Python file that will include the control logic to the device. There are generally named "device_*.py", e.g., `device_<equipment>.py`.  Originally, these files included the low-level communications instructions and could be run independent of the SVP architecture. However, that's often no longer the case because debug statements like `self.ts.log_debug('something')` often appear in these files.  
 
 Scripts can only access device driver methods that exist in the abstraction layer, so please be careful to replicate the methods that exist at the abstraction layer when creating drivers.  If necessary, please add another method to the abstraction layer to add new functionality to these types of devices. 
 
