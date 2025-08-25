@@ -1,7 +1,7 @@
 
 ## DER
 
-The DER abstraction layer is designed to read/write information to a DER device either directly or through a gateway device/system. This abstraction layer is the one that was chosen to be heavily commented. The following methods are included in the abstraction layer: 
+The DER abstraction layer is designed to read/write information to a DER device either directly or through a gateway device/system. This abstraction layer is the one that was chosen to be heavily commented. Please take a look if if you want to learn more about the different part of an abstraction layer **([der.py] insert link)**. The following methods are included in the abstraction layer: 
 
 * `config(self)`
 	* Perform any configuration for the simulation based on the previously provided parameters. """
