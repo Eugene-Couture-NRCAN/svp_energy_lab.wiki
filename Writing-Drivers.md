@@ -106,12 +106,6 @@ the Apache 2.0 license.
 
 	Similar scripts are included in the SVP_Energy_Lab scripts directory for other abstraction layers. 
 	
-	Script with new Driver: 
-	![](img/script_w_foo.PNG)
-	
-	Test with new Driver: 
-	![](img/test_w_foo.PNG)
-	
 8. Run the test and verify things look good.  Then systematically test each of the methods to verify they are working correctly. 
 
 
