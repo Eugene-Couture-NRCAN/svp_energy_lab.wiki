@@ -8,7 +8,7 @@
 		* [[DC Simulator]]
 		* [[Distributed Energy Resources (DER)]]
 		* [[IEEE1547 compliant communication protocol for DER]]
-		* [[Hardware-In-the-Loop]]
+		* [[Hardware‐In‐the‐Loop]]
 		* [[Genset]]
 		* [[Grid simulator]]
 		* [[Load simulator]]
